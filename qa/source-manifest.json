@@ -1,0 +1,22 @@
+{
+  "base": "09336154f58dfcc96ae1469cd78a69bcc8832b20",
+  "releaseId": "9790a7b6299df6ca12e2b6f4b25ecbed7ee5ffda35561ed3d7e1b2edf8ebfc2a",
+  "files": {
+    "README.md": "d2bdeee5ec4e87fc02fb3e61c527ab447760ee7fbeb87ddb49427ab180de1d68",
+    "app.js": "09efa00aabb779a77a2a4b8663a9f1e764d7d6fe87d3bfe155c2e7ae1b7f1403",
+    "assets/favicon-32.png": "aafe90373baf000800806301c4a239607b03e2a057b27ed2af505511a82f009d",
+    "assets/favicon-v8-32.png": "aafe90373baf000800806301c4a239607b03e2a057b27ed2af505511a82f009d",
+    "assets/favicon-v8.svg": "453ee7cdc38a4658155795290bd1638ba3595dd4fcd8fa7406d8903a4b239adf",
+    "assets/favicon.svg": "453ee7cdc38a4658155795290bd1638ba3595dd4fcd8fa7406d8903a4b239adf",
+    "assets/portrait-1.webp": "7c1311cd7e87fa2380ddd7f801657539af9776c75c3600034017e5d3aeee407f",
+    "assets/portrait-2.webp": "a240c887d77c0f621de68fb8f501a2e6e0a9e1c126cd166b598fc9c0a488b31f",
+    "assets/portrait-3.webp": "6873c7649f6462794c5697b8f1d5ce0d6b993b25c8634707977fef834ef18fe8",
+    "assets/portrait-4.webp": "55b13ef048ee995e4ffa6b52a53d32b61ba552e92211e380993b8e00ec18dbaf",
+    "assets/portrait-5.webp": "6d781acc6cc9a9b4f457fb508e7efe42f5d1f9f0bc122a7a9819caeba283b049",
+    "assets/portrait-6.webp": "af6d1a8193fb6ce614e858c3815cabbb459646d6d6fd71bd7fd4cb092fc43b43",
+    "favicon-v8.ico": "649cfa6a54560a554608d5495bc9d1f60fec6d24430d64d78840739661469162",
+    "favicon.ico": "649cfa6a54560a554608d5495bc9d1f60fec6d24430d64d78840739661469162",
+    "index.html": "bcdc12b6c214a8c7495604c01377a845cc3578225b92bc8cd1a546ffd6c5d3d9",
+    "style.css": "1291a5a416406d002f70d77920c5a0463617fdd9d253b0619d8cd1afb4f32d27"
+  }
+}
