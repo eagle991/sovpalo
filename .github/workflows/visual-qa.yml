@@ -1,0 +1,39 @@
+name: Sovpalo v12r2 PWA identity QA (non-deploying)
+on:
+  push:
+    branches:
+      - qa/sovpalo-v12r2-identity
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm exact candidate and prepare baseline
+        shell: bash
+        run: |
+          test "$(sha256sum qa/source-manifest.json | cut -d' ' -f1)" = "05460551679051ffecee3973e34c899a90a9853c3fc818f92e0a0a3067268c69"
+          mkdir -p "$RUNNER_TEMP/sovpalo-base"
+          git archive 38a5ee1e6b38750e3a57c8df2e3632305f2d3d96 | tar -xf - -C "$RUNNER_TEMP/sovpalo-base"
+          cmp "$RUNNER_TEMP/sovpalo-base/app.js" app.js
+          cmp "$RUNNER_TEMP/sovpalo-base/install.js" install.js
+          cmp "$RUNNER_TEMP/sovpalo-base/style.css" style.css
+      - name: Use standard runner browser and Playwright library
+        shell: bash
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --version
+          echo "QA_CHROME=$CHROME" >> "$GITHUB_ENV"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/sovpalo-qa-deps" --no-package-lock --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/sovpalo-qa-deps/node_modules" >> "$GITHUB_ENV"
+      - name: Actual synthetic browser regression and screenshots
+        shell: bash
+        run: |
+          node qa/install-unit.cjs install.js
+          node qa/visual.cjs "$RUNNER_TEMP/sovpalo-base" "$GITHUB_WORKSPACE"
