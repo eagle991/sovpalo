@@ -1,0 +1,37 @@
+name: Sovpalo v12 install QA (non-deploying)
+on:
+  push:
+    branches:
+      - qa/sovpalo-v12-install
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm exact candidate and prepare baseline
+        shell: bash
+        run: |
+          test "$(sha256sum qa/source-manifest.json | cut -d' ' -f1)" = "bef298d8c0f670364803a89e83ba5d37c807f204dec5e4252be456a35e623f23"
+          mkdir -p "$RUNNER_TEMP/sovpalo-base"
+          git archive 7e470551c55fb20a9f6f1d68a0197de4be72a91c | tar -xf - -C "$RUNNER_TEMP/sovpalo-base"
+          cmp "$RUNNER_TEMP/sovpalo-base/app.js" app.js
+      - name: Use standard runner browser and Playwright library
+        shell: bash
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --version
+          echo "QA_CHROME=$CHROME" >> "$GITHUB_ENV"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/sovpalo-qa-deps" --no-package-lock --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/sovpalo-qa-deps/node_modules" >> "$GITHUB_ENV"
+      - name: Actual synthetic browser regression and screenshots
+        shell: bash
+        run: |
+          node qa/install-unit.cjs install.js
+          node qa/visual.cjs "$RUNNER_TEMP/sovpalo-base" "$GITHUB_WORKSPACE"
